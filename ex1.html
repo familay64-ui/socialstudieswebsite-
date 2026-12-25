@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initiai scale=1.0">
+    <title>الاختبار</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            hover{
+                background-color: aqua;
+            }
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+          button:hover {
+            background-color: aqua;
+        }
+    </style>
+</head>
+<body class="body1">
+
+    <a href="index.html">الرجوع</a>
+    <h1>اختر الإجابة الصحيحة</h1>
+
+    <form id="quizForm">
+        <!-- السؤال الأول -->
+        <div class="question" id="q1-box">
+            <p><strong>1. أصغر دولة عربية من حيث المساحة:</strong></p>
+            <input type="radio" id="q1_opt1" name="q1" value="قطر">
+            <label for="q1_opt1">قطر</label><br><br>
+
+            <input type="radio" id="q1_opt2" name="q1" value="عمان">
+            <label for="q1_opt2">عمان</label><br><br>
+
+            <input type="radio" id="q1_opt3" name="q1" value="البحرين">
+            <label for="q1_opt3">البحرين</label><br><br>
+
+            <input type="radio" id="q1_opt4" name="q1" value="الصومال">
+            <label for="q1_opt4">الصومال</label>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="question" id="q2-box">
+            <p><strong>2. يضم الوطن العربي عدد .... دولة:</strong></p>
+            <input type="radio" id="q2_opt1" name="q2" value="27">
+            <label for="q2_opt1">27</label><br><br>
+
+            <input type="radio" id="q2_opt2" name="q2" value="22">
+            <label for="q2_opt2">22</label><br><br>
+
+            <input type="radio" id="q2_opt3" name="q2" value="30">
+            <label for="q2_opt3">30</label><br><br>
+
+            <input type="radio" id="q2_opt4" name="q2" value="35">
+            <label for="q2_opt4">35</label>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="question" id="q3-box">
+            <p><strong>3. دولة عربية أفريقية تقع في المحيط الهندي:</strong></p>
+            <input type="radio" id="q3_opt1" name="q3" value="جيبوتي">
+            <label for="q3_opt1">جيبوتي</label><br><br>
+
+            <input type="radio" id="q3_opt2" name="q3" value="اليمن">
+            <label for="q3_opt2">اليمن</label><br><br>
+
+            <input type="radio" id="q3_opt3" name="q3" value="الصومال">
+            <label for="q3_opt3">الصومال</label><br><br>
+
+            <input type="radio" id="q3_opt4" name="q3" value="جزر القمر">
+            <label for="q3_opt4">جزر القمر</label>
+        </div>
+
+        <!-- السؤال الرابع -->
+        <div class="question" id="q4-box">
+            <p><strong>4. تشرف دولة المغرب على مضيق:</strong></p>
+            <input type="radio" id="q4_opt1" name="q4" value="بيرنج">
+            <label for="q4_opt1">بيرنج</label><br><br>
+
+            <input type="radio" id="q4_opt2" name="q4" value="هرمز">
+            <label for="q4_opt2">هرمز</label><br><br>
+
+            <input type="radio" id="q4_opt3" name="q4" value="جبل طارق">
+            <label for="q4_opt3">جبل طارق</label><br><br>
+
+            <input type="radio" id="q4_opt4" name="q4" value="باب المندب">
+            <label for="q4_opt4">باب المندب</label>
+        </div>
+
+        <!-- السؤال الخامس -->
+        <div class="question" id="q5-box">
+            <p><strong>5. يصل مضيق هرمز بين الخليج العربي وخليج:</strong></p>
+            <input type="radio" id="q5_opt1" name="q5" value="بيرنج">
+            <label for="q5_opt1">بيرنج</label><br><br>
+
+            <input type="radio" id="q5_opt2" name="q5" value="العقبة">
+            <label for="q5_opt2">العقبة</label><br><br>
+
+            <input type="radio" id="q5_opt3" name="q5" value="عمان">
+            <label for="q5_opt3">عمان</label><br><br>
+
+            <input type="radio" id="q5_opt4" name="q5" value="السويس">
+            <label for="q5_opt4">السويس</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">تصحيح الاختبار</button>
+    </form>
+
+    <div id="result"></div>
+
+    <!-- كود التصحيح (JavaScript) -->
+    <script>
+        function checkAnswers() {
+            // الإجابات الصحيحة لكل سؤال
+            const correctAnswers = {
+                q1: "البحرين",
+                q2: "22",
+                q3: "جزر القمر",
+                q4: "جبل طارق",
+                q5: "عمان"
+            };
+            let score = 0;
+            let totalQuestions = 5;
+
+            // المرور على كل سؤال للتحقق من الإجابة
+            for (let i = 1; i <= totalQuestions; i++) {
+                let questionName = "q" + i;
+                let selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                let questionBox = document.getElementById(`${questionName}-box`);
+
+                // إعادة تعيين اللون الافتراضي
+                questionBox.style.backgroundColor = "transparent";
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        questionBox.style.backgroundColor = "#d4edda"; // لون أخضر للإجابة الصحيحة
+                    } else {
+                        questionBox.style.backgroundColor = "#f8d7da"; // لون أحمر للإجابة الخاطئة
+                    }
+                } else {
+                    questionBox.style.backgroundColor = "#fff3cd"; // لون أصفر إذا لم يتم اختيار إجابة
+                }
+            }
+
+            // عرض النتيجة النهائية
+            let resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `نتيجتك هي: ${score} من ${totalQuestions}`;
+        }
+    </script>
+
+</body>
+</html>

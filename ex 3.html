@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initiai scale=1.0">
+    <title>الاختبار</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            hover{
+                border-color: aqua;
+            }
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: aqua;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="body1">
+
+    <a href="index.html">الرجوع</a>
+    <h1>اختر الإجابة الصحيحة</h1>
+
+    <form id="quizForm">
+        <!-- السؤال الأول -->
+        <div class="question" id="q1-box">
+            <p><strong>1. يعيش بالقليم المداري حيوانات مثل</strong></p>
+            <input type="radio" id="q1_opt1" name="q1" value="الابل"
+            <label for="q1_opt1">الابل</label><br><br>
+
+            <input type="radio" id="q1_opt2" name="q1" value="الماعز">
+            <label for="q1_opt2">الماعز</label><br><br>
+
+            <input type="radio" id="q1_opt3" name="q1" value="الاسود">
+            <label for="q1_opt3">الاسود</label><br><br>
+
+            <input type="radio" id="q1_opt4" name="q1" value="الاغنام">
+            <label for="q1_opt4">الاغنام</label>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="question" id="q2-box">
+            <p><strong>2. "ترتفع درجه الحراره صيفا و يعتدل شتاء مع سقوط الامطار"تشير هذه العباره الي الاقليم</strong></p>
+            <input type="radio" id="q2_opt1" name="q2" value="البحرالمتوسط">
+            <label for="q2_opt1">البحرالمتوسط</label><br><br>
+
+            <input type="radio" id="q2_opt2" name="q2" value="المداري">
+            <label for="q2_opt2">المداري</label><br><br>
+            <input type="radio" id="q2_opt3" name="q2" value="الصحراوي">
+            <label for="q2_opt3">الصحراوي</label><br><br>
+
+            <input type="radio" id="q2_opt4" name="q2" value="الجبلي">
+            <label for="q2_opt4">الجبلي</label>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="question" id="q3-box">
+            <p><strong>3.تنمو في اقليم البحرالمتوسط حشائش</strong></p>
+            <input type="radio" id="q3_opt1" name="q3" value="السفانا">
+            <label for="q3_opt1">السفانا</label><br><br>
+
+            <input type="radio" id="q3_opt2" name="q3" value="الشوكيه">
+            <label for="q3_opt2">الشوكيه</label><br><br>
+
+            <input type="radio" id="q3_opt3" name="q3" value="الاستبس">
+            <label for="q3_opt3">الاستبس</label><br><br>
+
+            <input type="radio" id="q3_opt4" name="q3" value="موسميه">
+            <label for="q3_opt4">موسميه</label>
+        </div>
+
+        <!-- السؤال الرابع -->
+        <div class="question" id="q4-box">
+            <p><strong>4. تظهر النباتات الشوكيه في الاقليم</strong></p>
+             <input type="radio" id="q2_opt1" name="q4" value="البحرالمتوسط">
+            <label for="q2_opt1">البحرالمتوسط</label><br><br>
+
+            <input type="radio" id="q2_opt2" name="q4" value="المداري">
+            <label for="q2_opt2">المداري</label><br><br>
+            <input type="radio" id="q2_opt3" name="q4" value="الصحراوي">
+            <label for="q2_opt3">الصحراوي</label><br><br>
+
+            <input type="radio" id="q2_opt4" name="q4" value="الجبلي">
+            <label for="q2_opt4">الجبلي</label>
+        
+        </div>
+
+        <!-- السؤال الخامس -->
+        <div class="question" id="q5-box">
+            <p><strong>5. تنخفض درجه الحراره كلما ابتعدنا عن </strong></p>
+            <input type="radio" id="q5_opt1" name="q5" value="مدار السرطان">
+            <label for="q5_opt1">مدار السرطان</label><br><br>
+
+            <input type="radio" id="q5_opt2" name="q5" value="مدار الجدي">
+            <label for="q5_opt2">مدار الجدي</label><br><br>
+
+            <input type="radio" id="q5_opt3" name="q5" value="الدائره القطبيه">
+            <label for="q5_opt3">الدائره القطبيه</label><br><br>
+
+            <input type="radio" id="q5_opt4" name="q5" value="دائره الاستواء">
+            <label for="q5_opt4">دائره الاستواء</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">تصحيح الاختبار</button>
+    </form>
+
+    <div id="result"></div>
+
+    <!-- كود التصحيح (JavaScript) -->
+    <script>
+        function checkAnswers() {
+            // الإجابات الصحيحة لكل سؤال
+            const correctAnswers = {
+                q1: "الاسود",
+                q2: "البحرالمتوسط",
+                q3: "الاستبس",
+                q4: "الصحراوي",
+                q5: "دائره الاستواء"
+            };
+
+            let score = 0;
+            let totalQuestions = 5;
+
+            // المرور على كل سؤال للتحقق من الإجابة
+            for (let i = 1; i <= totalQuestions; i++) {
+                let questionName = "q" + i;
+                let selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                let questionBox = document.getElementById(`${questionName}-box`);
+
+                // إعادة تعيين اللون الافتراضي
+                questionBox.style.backgroundColor = "transparent";
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        questionBox.style.backgroundColor = "#d4edda"; // لون أخضر للإجابة الصحيحة
+                    } else {
+                        questionBox.style.backgroundColor = "#f8d7da"; // لون أحمر للإجابة الخاطئة
+                    }
+                } else {
+                    questionBox.style.backgroundColor = "#fff3cd"; // لون أصفر إذا لم يتم اختيار إجابة
+                }
+            }
+
+            // عرض النتيجة النهائية
+            let resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `نتيجتك هي: ${score} من ${totalQuestions}`;
+        }
+    </script>
+
+</body>
+</html>

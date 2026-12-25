@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initiai scale=1.0">
+    <title>الاختبار</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            hover{
+                border-color: aqua;
+            }
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: aqua;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="body1">
+
+    <a href="index.html">الرجوع</a>
+    <h1>اختر الإجابة الصحيحة</h1>
+
+    <form id="quizForm">
+        <!-- السؤال الأول -->
+        <div class="question" id="q1-box">
+            <p><strong>1. توجد واحه عين صالح في</strong></p>
+            <input type="radio" id="q1_opt1" name="q1" value="الجزائر">
+            <label for="q1_opt1">الجزائر</label><br><br>
+
+            <input type="radio" id="q1_opt2" name="q1" value="عمان">
+            <label for="q1_opt2">عمان</label><br><br>
+
+            <input type="radio" id="q1_opt3" name="q1" value="البحرين">
+            <label for="q1_opt3">البحرين</label><br><br>
+
+            <input type="radio" id="q1_opt4" name="q1" value="مصر">
+            <label for="q1_opt4">مصر</label>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="question" id="q2-box">
+            <p><strong>2. يمتد جبال البحر الاحمر في</strong></p>
+            <input type="radio" id="q2_opt1" name="q2" value="مصر-ليبيا">
+            <label for="q2_opt1">مصر-ليبيا</label><br><br>
+
+            <input type="radio" id="q2_opt2" name="q2" value="مصر-فلسطين">
+            <label for="q2_opt2">مصر-فلسطين</label><br><br>
+
+            <input type="radio" id="q2_opt3" name="q2" value="مصر-السودان">
+            <label for="q2_opt3">مصر-السودان</label><br><br>
+
+            <input type="radio" id="q2_opt4" name="q2" value="مصر-السعوديه">
+            <label for="q2_opt4">مصر-السعوديه</label>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="question" id="q3-box">
+            <p><strong>3.اي من الهضاب تقع في الجناح الاسيوي</strong></p>
+            <input type="radio" id="q3_opt1" name="q3" value="افريقيا الشماليه">
+            <label for="q3_opt1">افريقياالشماليه</label><br><br>
+
+            <input type="radio" id="q3_opt2" name="q3" value="الجلف الكبير">
+            <label for="q3_opt2">الجلف الكبير</label><br><br>
+
+            <input type="radio" id="q3_opt3" name="q3" value="باديه الشام">
+            <label for="q3_opt3">باديه الشام</label><br><br>
+
+            <input type="radio" id="q3_opt4" name="q3" value="عين صالح">
+            <label for="q3_opt4">عين صالح</label>
+        </div>
+
+        <!-- السؤال الرابع -->
+        <div class="question" id="q4-box">
+            <p><strong>4. تظهر السهول الفيضيه في دوله</strong></p>
+            <input type="radio" id="q4_opt1" name="q4" value="بيرنج">
+            <label for="q4_opt1">بيرنج</label><br><br>
+
+            <input type="radio" id="q4_opt2" name="q4" value="اليمن">
+            <label for="q4_opt2">اليمن</label><br><br>
+
+            <input type="radio" id="q4_opt3" name="q4" value="قطر">
+            <label for="q4_opt3">قطر</label><br><br>
+
+            <input type="radio" id="q4_opt4" name="q4" value="العراق">
+            <label for="q4_opt4">العراق</label>
+        </div>
+
+        <!-- السؤال الخامس -->
+        <div class="question" id="q5-box">
+            <p><strong>5. اي مما يلي من الجبال الالتوائيه في الوطن العربي</strong></p>
+            <input type="radio" id="q5_opt1" name="q5" value="الحجاز">
+            <label for="q5_opt1">الحجاز</label><br><br>
+
+            <input type="radio" id="q5_opt2" name="q5" value="اطلس">
+            <label for="q5_opt2">اطلس</label><br><br>
+
+            <input type="radio" id="q5_opt3" name="q5" value="مرتفعات اليمن">
+            <label for="q5_opt3">مرتفعات اليمن</label><br><br>
+
+            <input type="radio" id="q5_opt4" name="q5" value="البحر الاحمر">
+            <label for="q5_opt4">البحر الاحمر</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">تصحيح الاختبار</button>
+    </form>
+
+    <div id="result"></div>
+
+    <!-- كود التصحيح (JavaScript) -->
+    <script>
+        function checkAnswers() {
+            // الإجابات الصحيحة لكل سؤال
+            const correctAnswers = {
+                q1: "الجزائر",
+                q2: "مصر-السودان",
+                q3: "باديه الشام",
+                q4: "العراق",
+                q5: "اطلس"
+            };
+
+            let score = 0;
+            let totalQuestions = 5;
+
+            // المرور على كل سؤال للتحقق من الإجابة
+            for (let i = 1; i <= totalQuestions; i++) {
+                let questionName = "q" + i;
+                let selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                let questionBox = document.getElementById(`${questionName}-box`);
+
+                // إعادة تعيين اللون الافتراضي
+                questionBox.style.backgroundColor = "transparent";
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        questionBox.style.backgroundColor = "#d4edda"; // لون أخضر للإجابة الصحيحة
+                    } else {
+                        questionBox.style.backgroundColor = "#f8d7da"; // لون أحمر للإجابة الخاطئة
+                    }
+                } else {
+                    questionBox.style.backgroundColor = "#fff3cd"; // لون أصفر إذا لم يتم اختيار إجابة
+                }
+            }
+
+            // عرض النتيجة النهائية
+            let resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `نتيجتك هي: ${score} من ${totalQuestions}`;
+        }
+    </script>
+
+</body>
+</html>

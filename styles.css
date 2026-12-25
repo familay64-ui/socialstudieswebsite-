@@ -1,0 +1,108 @@
+.body{
+    background-image: url('https://i.ebayimg.com/images/g/hzEAAOSw6Cxc-3n4/s-l1600.webp');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.word{
+    text-align: center;
+    color:limegreen;
+    font-size: large;
+}
+.word2{
+ text-align: right;
+ font-weight: bold;
+ text-align: center;
+ color:black;
+}
+.text{
+    text-align: center;
+    color: red;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: x-large;
+}
+.rel{
+    text-align: right;
+    color: #057418ee;
+    font-weight: bold;
+}
+p{
+    font-size: 20px;
+    color: blue;
+    text-align: center;
+}
+header{
+    border: 2px solid black;
+    border-radius: 10px;
+}
+.table{
+    color: green;
+    border-radius: 10px;
+    border: 3px green solid;
+}
+table{
+    color: #0044ff;
+    font-size: x-large;
+}
+.tr{
+  color: green;
+  text-align: center;
+  font-weight: bold;
+}
+td{
+    text-align: right;
+    cursor: pointer;
+}
+h5{
+    font-size: 25px;
+    text-align: right;
+}
+section{
+   border: 5px solid green;
+}
+h6 {
+    text-align: right;
+    font-size: 20px;;
+}
+h4{
+    text-align: right;
+    font-size: x-large;
+}
+h1{
+    text-align: center;
+}
+h2{
+    color: #0044ff;
+    font-weight: bold;
+    text-align: center;
+}
+a{
+    background-color: white;
+    color:#057418ee;
+    font-size: 20px;
+    text-align: center;
+}
+@media(max-width:480px) {
+    body{
+        font-size: 17px;
+    }
+}
+@media(max-width:600px) {
+    .body1{
+        font-size: 18px;
+    }
+}
+@media(max-width:1023px) {
+    .body1{
+        font-size: 18px;
+    }
+}
+@media(max-width:1439px) {
+    .body1{
+        font-size: 18px;
+    }
+}
+@media(max-width:1440px) {
+    .body1{
+        font-size: 20px;
+    }
+}

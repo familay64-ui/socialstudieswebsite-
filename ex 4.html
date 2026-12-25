@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initiai scale=1.0">
+    <title>الاختبار</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            hover{
+                border-color: blue;
+            }
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: aqua;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="body1">
+
+    <a href="index.html">الرجوع</a>
+    <h1>اختر الإجابة الصحيحة</h1>
+
+    <form id="quizForm">
+        <!-- السؤال الأول -->
+        <div class="question" id="q1-box">
+            <p><strong>1. احد اسباب التحصر في الوطن العربي</strong></p>
+            <input type="radio" id="q1_opt1" name="q1" value="زراعه الاشجار"
+            <label for="q1_opt1">زراعه الاشجار</label><br><br>
+
+            <input type="radio" id="q1_opt2" name="q1" value="الرعي الجائر">
+            <label for="q1_opt2">الرعي الجائر</label><br><br>
+
+            <input type="radio" id="q1_opt3" name="q1" value="ترشيد استهلاك المياه">
+            <label for="q1_opt3">ترشيد استهلاك المياه</label><br><br>
+
+            <input type="radio" id="q1_opt4" name="q1" value="الاغنام">
+            <label for="q1_opt4">استخدام الطاقه المتجدده</label>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="question" id="q2-box">
+            <p><strong>2. تحدث مشكله تلوث الهواء بسبب</strong></p>
+            <input type="radio" id="q2_opt1" name="q2" value="النقل المستدام">
+            <label for="q2_opt1">النقل المستدام</label><br><br>
+
+            <input type="radio" id="q2_opt2" name="q2" value="التوسيع الزراعي">
+            <label for="q2_opt2">التوسيع الزراعي</label><br><br>
+            <input type="radio" id="q2_opt3" name="q2" value="بناء السدود">
+            <label for="q2_opt3">بناء السدود</label><br><br>
+
+            <input type="radio" id="q2_opt4" name="q2" value="حرق النفايات">
+            <label for="q2_opt4">حرق النفايات</label>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="question" id="q3-box">
+            <p><strong>3.يمكن مواجهه تلوث الهواء من خلال</strong></p>
+            <input type="radio" id="q3_opt1" name="q3" value="الطاقه المتجدده">
+            <label for="q3_opt1">الطاقه المتجدده</label><br><br>
+
+            <input type="radio" id="q3_opt2" name="q3" value="الوقود الحفري">
+            <label for="q3_opt2">الوقود الحفري</label><br><br>
+
+            <input type="radio" id="q3_opt3" name="q3" value="الاسمده الكميائيه">
+            <label for="q3_opt3">الاستبس</label><br><br>
+
+            <input type="radio" id="q3_opt4" name="q3" value="الري بالرش">
+            <label for="q3_opt4">الري بالرش</label>
+        </div>
+        <!-- السؤال الرابع -->
+        <div class="question" id="q4-box">
+            <p><strong> 4. تدهور الاراضي الزراعيه يؤدي الي </strong></p>
+             <input type="radio" id="q2_opt1" name="q4" value="التلوث">
+            <label for="q2_opt1">التلوث</label><br><br>
+
+            <input type="radio" id="q2_opt2" name="q4" value="التصحر">
+            <label for="q2_opt2">التصحر</label><br><br>
+            <input type="radio" id="q2_opt3" name="q4" value="الصحراوي">
+            <label for="q2_opt3">الصحراوي</label><br><br>
+
+            <input type="radio" id="q2_opt4" name="q4" value="الجفاف">
+            <label for="q2_opt4">الجفاف</label>
+        
+        </div>
+
+        <!-- السؤال الخامس -->
+        <div class="question" id="q5-box">
+            <p><strong>5. احد نتائج مشكله الجفاف</strong></p>
+            <input type="radio" id="q5_opt1" name="q5" value="زياده الرعي">
+            <label for="q5_opt1">زياده الرعي</label><br><br>
+
+            <input type="radio" id="q5_opt2" name="q5" value="انتشار الامراض">
+            <label for="q5_opt2">انتشار الامراض</label><br><br>
+
+            <input type="radio" id="q5_opt3" name="q5" value="ازدهار الغابات">
+            <label for="q5_opt3">ازدهار الغابات</label><br><br>
+
+            <input type="radio" id="q5_opt4" name="q5" value="زياده المياه">
+            <label for="q5_opt4">زياده المياه</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">تصحيح الاختبار</button>
+    </form>
+
+    <div id="result"></div>
+
+    <!-- كود التصحيح (JavaScript) -->
+    <script>
+        function checkAnswers() {
+            // الإجابات الصحيحة لكل سؤال
+            const correctAnswers = {
+                q1: "الرعي الجائر",
+                q2: "حرق النفايات",
+                q3: "الطاقه المتجدده",
+                q4: "التصحر",
+                q5:"انتشار الامراض",
+            };
+
+            let score = 0;
+            let totalQuestions = 5;
+
+            // المرور على كل سؤال للتحقق من الإجابة
+            for (let i = 1; i <= totalQuestions; i++) {
+                let questionName = "q" + i;
+                let selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                let questionBox = document.getElementById(`${questionName}-box`);
+
+                // إعادة تعيين اللون الافتراضي
+                questionBox.style.backgroundColor = "transparent";
+
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                        questionBox.style.backgroundColor = "#d4edda"; // لون أخضر للإجابة الصحيحة
+                    } else {
+                        questionBox.style.backgroundColor = "#f8d7da"; // لون أحمر للإجابة الخاطئة
+                    }
+                } else {
+                    questionBox.style.backgroundColor = "#fff3cd"; // لون أصفر إذا لم يتم اختيار إجابة
+                }
+            }
+
+            // عرض النتيجة النهائية
+            let resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `نتيجتك هي: ${score} من ${totalQuestions}`;
+        }
+    </script>
+</body>
+</html>
